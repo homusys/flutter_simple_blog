@@ -20,6 +20,7 @@ The web app uses [Vercel](https://vercel.com/) as its primary hosting platform.
 
 ## Contents
 1. [Features](#features)
+1. [Dependencies](#dependencies)
 1. [Project structure](#project-structure)
 1. [Database](#database)
 1. [Possible Improvements](#possible-improvements)
@@ -59,10 +60,24 @@ The web app uses [Vercel](https://vercel.com/) as its primary hosting platform.
 
 ---
 
+## Dependencies
+
+| Package | Purpose |
+|---|---|
+| [provider](https://pub.dev/packages/provider) | State Management |
+| [go_router](https://pub.dev/packages/go_router) | Routing / App Navigation |
+| [supabase_flutter](https://pub.dev/packages/supabase_flutter) | Authentication, database, and Storage |
+| [file_picker](https://pub.dev/packages/file_picker) | Image selection |
+| [email_validator](https://pub.dev/packages/email_validator) | Email validation |
+| [google_fonts](https://pub.dev/packages/google_fonts) | Fonts |
+
+---
+
 ## Project Structure
 ```text
 lib/
 ├── models/
+├── routers/
 ├── services/
 ├── theme/
 ├── viewmodels/
@@ -76,10 +91,11 @@ lib/
 | Folder | Description |
 |---|---|
 | `models/` | Defines models that represent entities retrieved from or stored in the database. |
+| `routers/` | Defines routes used for navigating the app. |
 | `services/` | Contains integrations with external services, including Supabase authentication, storage, and file handling. |
 | `theme/` | Defines the overall visual design of the application, including colors, and typography. |
-| `viewmodels` | Defines the viewmodels which acts as the intermediary between views and services. These manage the  application state by following MVVM architecture.  |
-| `views` | Contains the application's pages and screens that represent the user interface. |
+| `viewmodels/` | Defines the viewmodels which acts as the intermediary between views and services. These manage the  application state by following MVVM architecture.  |
+| `views/` | Contains the application's pages and screens that represent the user interface. |
 | `views/auth` | Contains pages related to authentication |
 | `views/posts` | Contais pages related to viewing and editing posts. |
 | `widgets` | Houses reusable and specific components that are shared across multiple views. |

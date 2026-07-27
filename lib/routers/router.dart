@@ -8,7 +8,7 @@ import 'package:flutter_simple_blog/views/posts/post_page.dart';
 import 'package:flutter_simple_blog/views/profile_page.dart';
 import 'package:go_router/go_router.dart';
 
-/// The MainRouter contains the
+/// The MainRouter contains all the routes used by the app.
 class MainRouter {
   final GoRouter _router = GoRouter(
     initialLocation: '/',

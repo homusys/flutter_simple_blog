@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_simple_blog/models/post_model.dart';
 import 'package:flutter_simple_blog/viewmodels/home_viewmodel.dart';
 import 'package:flutter_simple_blog/views/posts/edit_post_page.dart';
-import 'package:flutter_simple_blog/views/posts/post_page.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 

@@ -23,6 +23,7 @@ class _RegisterFormState extends State<RegisterForm> {
         key: _formKey,
         child: Column(
           children: [
+            Text('Register'),
             EmailField(controller: _emailController),
             PasswordField(controller: _passwordController),
             TextButton(

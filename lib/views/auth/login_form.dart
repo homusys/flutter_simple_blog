@@ -33,6 +33,7 @@ class _LoginFormState extends State<LoginForm> {
         key: _formKey,
         child: Column(
           children: [
+            Text('Login'),
             emailField,
             passwordField,
             TextButton(

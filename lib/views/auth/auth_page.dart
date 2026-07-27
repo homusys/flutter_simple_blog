@@ -1,30 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_simple_blog/views/auth/login_form.dart';
-import 'package:flutter_simple_blog/views/auth/register_form.dart';
-
-enum AuthFormType { login, signup }
 
 class AuthPage extends StatelessWidget {
-  const AuthPage({super.key, required this.authFormType});
-  final AuthFormType authFormType;
+  final Widget child;
 
-  Widget displayForm() {
-    switch (authFormType) {
-      case AuthFormType.login:
-        return LoginForm();
-      case AuthFormType.signup:
-        return RegisterForm();
-    }
-  }
-
-  String getFormLabel() {
-    switch (authFormType) {
-      case AuthFormType.login:
-        return 'Login';
-      case AuthFormType.signup:
-        return 'Register';
-    }
-  }
+  const AuthPage({super.key, required this.child});
 
   @override
   Widget build(BuildContext context) {
@@ -43,8 +22,7 @@ class AuthPage extends StatelessWidget {
               width: 150,
               child: CircleAvatar(child: Text('LOGO')),
             ),
-            Text(getFormLabel()),
-            displayForm(),
+            child,
           ],
         ),
       ),

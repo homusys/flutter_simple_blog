@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_simple_blog/viewmodels/users_viewmodel.dart';
-import 'package:flutter_simple_blog/views/auth/auth_page.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 class ProfilePage extends StatelessWidget {
@@ -26,14 +26,14 @@ class GuestProfileBody extends StatelessWidget {
 
   final UsersViewmodel vm;
 
-  void gotoAuthPage(BuildContext context, AuthFormType authFormType) {
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (context) => AuthPage(authFormType: authFormType),
-      ),
-    );
-  }
+  // void gotoAuthPage(BuildContext context, AuthFormType authFormType) {
+  //   Navigator.push(
+  //     context,
+  //     MaterialPageRoute(
+  //       builder: (context) => AuthPage(authFormType: authFormType),
+  //     ),
+  //   );
+  // }
 
   @override
   Widget build(BuildContext context) {
@@ -46,13 +46,13 @@ class GuestProfileBody extends StatelessWidget {
 
           /// LOGIN
           TextButton(
-            onPressed: () => gotoAuthPage(context, AuthFormType.login),
+            onPressed: () => context.push('/login'),
             child: Text('Login'),
           ),
 
           /// SIGNUP
           TextButton(
-            onPressed: () => gotoAuthPage(context, AuthFormType.signup),
+            onPressed: () => context.push('/signup'),
             child: Text('Signup'),
           ),
         ],
@@ -61,23 +61,23 @@ class GuestProfileBody extends StatelessWidget {
   }
 }
 
-class AuthScaffold extends StatelessWidget {
-  const AuthScaffold({super.key, required String forom});
+// class AuthScaffold extends StatelessWidget {
+//   const AuthScaffold({super.key, required String forom});
 
-  @override
-  Widget build(BuildContext context) {
-    return const Placeholder();
-  }
-}
+//   @override
+//   Widget build(BuildContext context) {
+//     return const Placeholder();
+//   }
+// }
 
-class AuthenticationForm extends StatelessWidget {
-  const AuthenticationForm({super.key});
+// class AuthenticationForm extends StatelessWidget {
+//   const AuthenticationForm({super.key});
 
-  @override
-  Widget build(BuildContext context) {
-    return const Placeholder();
-  }
-}
+//   @override
+//   Widget build(BuildContext context) {
+//     return const Placeholder();
+//   }
+// }
 
 class UserProfileBody extends StatelessWidget {
   const UserProfileBody({super.key, required this.vm});

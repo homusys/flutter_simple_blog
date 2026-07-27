@@ -227,15 +227,17 @@ class CommentItem extends StatelessWidget {
         children: [
           CircleAvatar(),
           SizedBox(width: 8),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                commentModel.createdBy,
-                style: Theme.of(context).textTheme.labelSmall,
-              ),
-              Text(commentModel.body),
-            ],
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  commentModel.createdBy,
+                  style: Theme.of(context).textTheme.labelSmall,
+                ),
+                Text(commentModel.body),
+              ],
+            ),
           ),
         ],
       ),

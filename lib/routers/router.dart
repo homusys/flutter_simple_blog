@@ -16,15 +16,24 @@ class MainRouter {
     routes: [
       ShellRoute(
         routes: [
-          GoRoute(path: '/', builder: (context, state) => const HomePage()),
+          GoRoute(
+            path: '/',
+            pageBuilder: (context, state) =>
+                NoTransitionPage(key: state.pageKey, child: const HomePage()),
+          ),
           GoRoute(
             path: '/create-post',
-            builder: (context, state) => const CreatePostPage(),
+            pageBuilder: (context, state) => NoTransitionPage(
+              key: state.pageKey,
+              child: const CreatePostPage(),
+            ),
           ),
           GoRoute(
             path: '/profile',
-            builder: (context, state) => const ProfilePage(),
-            routes: [],
+            pageBuilder: (context, state) => NoTransitionPage(
+              key: state.pageKey,
+              child: const ProfilePage(),
+            ),
           ),
         ],
         builder: (context, state, child) => AppScaffold(child: child),

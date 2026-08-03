@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_simple_blog/models/comment_model.dart';
 import 'package:flutter_simple_blog/viewmodels/posts_viewmodel.dart';
+import 'package:flutter_simple_blog/widgets/item_action_menu.dart';
 import 'package:provider/provider.dart';
 
 class PostPage extends StatelessWidget {
@@ -152,6 +153,8 @@ class _CommentFormState extends State<CommentForm> {
 
                       if (!context.mounted) return;
 
+                      /// TODO: Fix comment posted snackbar being shown even
+                      /// if not comment is not valid.
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(content: Text('Comment posted!')),
                       );
@@ -207,7 +210,10 @@ class _CommentSectionState extends State<CommentSection> {
     return Column(
       children: [
         for (final comment in widget.vm.comments)
-          CommentItem(commentModel: comment),
+          CommentItem(
+            commentModel: comment,
+            showMore: widget.vm.authService.isLoggedIn,
+          ),
       ],
     );
   }
@@ -215,8 +221,13 @@ class _CommentSectionState extends State<CommentSection> {
 
 class CommentItem extends StatelessWidget {
   final CommentModel commentModel;
+  final bool showMore;
 
-  const CommentItem({super.key, required this.commentModel});
+  const CommentItem({
+    super.key,
+    required this.commentModel,
+    required this.showMore,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -239,6 +250,7 @@ class CommentItem extends StatelessWidget {
               ],
             ),
           ),
+          if (showMore) ItemActionMenu(onEdit: () {}, onDelete: () {}),
         ],
       ),
     );

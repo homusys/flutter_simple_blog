@@ -55,7 +55,7 @@ class MainAppTheme {
           foregroundColor: Color(lightColor),
         ),
       ),
-      iconTheme: IconThemeData(),
+      iconTheme: IconThemeData(color: Colors.white60),
     );
   }
 }

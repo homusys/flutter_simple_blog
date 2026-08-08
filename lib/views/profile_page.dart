@@ -26,15 +26,6 @@ class GuestProfileBody extends StatelessWidget {
 
   final UsersViewmodel vm;
 
-  // void gotoAuthPage(BuildContext context, AuthFormType authFormType) {
-  //   Navigator.push(
-  //     context,
-  //     MaterialPageRoute(
-  //       builder: (context) => AuthPage(authFormType: authFormType),
-  //     ),
-  //   );
-  // }
-
   @override
   Widget build(BuildContext context) {
     return Center(
@@ -60,24 +51,6 @@ class GuestProfileBody extends StatelessWidget {
     );
   }
 }
-
-// class AuthScaffold extends StatelessWidget {
-//   const AuthScaffold({super.key, required String forom});
-
-//   @override
-//   Widget build(BuildContext context) {
-//     return const Placeholder();
-//   }
-// }
-
-// class AuthenticationForm extends StatelessWidget {
-//   const AuthenticationForm({super.key});
-
-//   @override
-//   Widget build(BuildContext context) {
-//     return const Placeholder();
-//   }
-// }
 
 class UserProfileBody extends StatelessWidget {
   const UserProfileBody({super.key, required this.vm});

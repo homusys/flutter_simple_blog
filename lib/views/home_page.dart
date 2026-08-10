@@ -118,7 +118,11 @@ class PostItem extends StatelessWidget {
           ),
         ),
         if (postModel.images != null && postModel.images!.isNotEmpty)
-          Image(image: NetworkImage(postModel.images![0].publicUrl)),
+          SizedBox(
+            height: 250,
+            width: double.infinity,
+            child: Image(image: NetworkImage(postModel.images![0].publicUrl)),
+          ),
       ],
     );
   }

@@ -5,8 +5,9 @@ import 'package:flutter_simple_blog/widgets/item_action_menu.dart';
 import 'package:provider/provider.dart';
 
 class PostPage extends StatelessWidget {
-  const PostPage({super.key, required this.postId});
+  PostPage({super.key, required this.postId});
   final int postId;
+  final ScrollController _scrollController = ScrollController();
 
   @override
   Widget build(BuildContext context) {
@@ -41,7 +42,30 @@ class PostPage extends StatelessWidget {
                   children: [
                     /// POST IMAGE
                     if (post.images != null && post.images!.isNotEmpty)
-                      Image(image: NetworkImage(post.images![0].publicUrl)),
+                      SizedBox(
+                        height: MediaQuery.sizeOf(context).height * .50,
+                        width: double.infinity,
+                        child: LayoutBuilder(
+                          builder: (context, constraints) => Scrollbar(
+                            scrollbarOrientation: ScrollbarOrientation.bottom,
+                            controller: _scrollController,
+                            child: ListView(
+                              controller: _scrollController,
+                              scrollDirection: Axis.horizontal,
+                              shrinkWrap: true,
+                              children: [
+                                for (final img in post.images!)
+                                  SizedBox(
+                                    width: constraints.maxWidth,
+                                    child: Image(
+                                      image: NetworkImage(img.publicUrl),
+                                    ),
+                                  ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
 
                     Padding(
                       padding: const EdgeInsets.only(

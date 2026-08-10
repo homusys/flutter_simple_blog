@@ -81,5 +81,8 @@ class PostEditorViewModel extends ChangeNotifier {
     });
   }
 
-  void removeImage() {}
+  void removeImage(PlatformFile file) {
+    imagesToUpload!.remove(file);
+    notifyListeners();
+  }
 }

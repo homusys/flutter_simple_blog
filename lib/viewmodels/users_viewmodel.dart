@@ -6,12 +6,63 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 class UsersViewmodel extends ChangeNotifier {
   final AuthService authService = AuthService();
 
-  int _currentPageIndex = 0;
-  int get currentPageIndex => _currentPageIndex;
+  int pageIndexOf(String path) {
+    int index = 0;
+    if (authService.isLoggedIn) {
+      switch (path) {
+        case "/":
+          index = 0;
+        case "/create-post":
+          index = 1;
+        case "/profile":
+          index = 2;
+      }
+    } else {
+      switch (path) {
+        case "/":
+          index = 0;
+        case "/profile":
+          index = 1;
+      }
+    }
 
-  void updatePageIndex(int newIndex) {
-    _currentPageIndex = newIndex;
-    notifyListeners();
+    return index;
+  }
+
+  /// Get a list of navigation destinations that will be displayed at the
+  /// bottom navbar.
+  List<NavigationDestination> getDestinations() {
+    final navs = <NavigationDestination>[
+      NavigationDestination(icon: Icon(Icons.home), label: 'Home'),
+      NavigationDestination(icon: Icon(Icons.add), label: 'New Post'),
+      NavigationDestination(icon: Icon(Icons.account_circle), label: 'Profile'),
+    ];
+
+    if (!authService.isLoggedIn) {
+      navs.removeAt(1);
+    }
+    return navs;
+  }
+
+  /// Used to change the scaffold title.
+  String currentPageTitle(int index) {
+    final titles = <String>['Simple Blog App', 'Create New Post', 'Profile'];
+
+    if (!authService.isLoggedIn) {
+      titles.removeAt(1);
+    }
+
+    return titles[index];
+  }
+
+  String toSelectedDestination(int index) {
+    final pages = <String>['/', '/create-post', '/profile'];
+
+    if (!authService.isLoggedIn) {
+      pages.removeAt(1);
+    }
+
+    return pages[index];
   }
 
   String getCurrentUserEmail() {
@@ -96,8 +147,9 @@ class UsersViewmodel extends ChangeNotifier {
       print('Auth error: $error');
     } catch (error) {
       print('Unhandled exception: $error');
+    } finally {
+      notifyListeners();
     }
-    notifyListeners();
     return (authService.currentUser != null && session != null);
   }
 
@@ -108,6 +160,8 @@ class UsersViewmodel extends ChangeNotifier {
     try {
       supabase = Supabase.instance.client;
       res = await supabase.auth.signOut();
+
+      /// Return to profile page
     } catch (error) {
       print('Logout error: $error');
     } finally {

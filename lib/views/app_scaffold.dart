@@ -1,8 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_simple_blog/viewmodels/users_viewmodel.dart';
-import 'package:flutter_simple_blog/views/home_page.dart';
-import 'package:flutter_simple_blog/views/posts/create_post_page.dart';
-import 'package:flutter_simple_blog/views/profile_page.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
@@ -16,57 +13,6 @@ class AppScaffold extends StatefulWidget {
 }
 
 class AppScaffoldState extends State<AppScaffold> {
-  final pageMap = {
-    "home": HomePage(),
-    "post": CreatePostPage(),
-    "profile": ProfilePage(),
-  };
-
-  /// Used to change the scaffold title.
-  final appBarPageLabels = <String>[
-    "Simple Blog App",
-    "Create new post",
-    "Profile",
-  ];
-
-  int currentPageIndex = 0;
-
-  void updatePageIndex(int index) {
-    setState(() {
-      currentPageIndex = index;
-    });
-  }
-
-  Widget? updatePage(int index) {
-    switch (index) {
-      case 1:
-        return pageMap["post"];
-      case 2:
-        return pageMap["profile"];
-      default:
-        return pageMap["home"];
-    }
-  }
-
-  void _onDestinationSelected(BuildContext context, int index) {
-    List<String> pages = ['/', '/create-post', '/profile'];
-    context.go(pages[index]);
-  }
-
-  Widget showUserAvatar(bool isLogged) {
-    if (currentPageIndex == 2) {
-      return SizedBox.shrink();
-    }
-    if (isLogged) {
-      /// TODO: Replace with user's profile image if there is any
-      return CircleAvatar();
-    }
-    return CircleAvatar(
-      foregroundImage: AssetImage('assets/images/portrait.png'),
-      backgroundImage: AssetImage('assets/images/portrait.png'),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     return Consumer<UsersViewmodel>(
@@ -80,7 +26,9 @@ class AppScaffoldState extends State<AppScaffold> {
                 // Expanded(child: showUserAvatar(vm.authService.isLoggedIn)),
                 Spacer(),
                 Text(
-                  appBarPageLabels[vm.currentPageIndex],
+                  vm.currentPageTitle(
+                    vm.pageIndexOf(GoRouterState.of(context).uri.path),
+                  ),
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
                 Spacer(),
@@ -99,19 +47,12 @@ class AppScaffoldState extends State<AppScaffold> {
         bottomNavigationBar: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 500),
           child: NavigationBar(
-            selectedIndex: vm.currentPageIndex,
+            selectedIndex: vm.pageIndexOf(GoRouterState.of(context).uri.path),
             onDestinationSelected: (index) {
-              vm.updatePageIndex(index);
-              _onDestinationSelected(context, index);
+              // vm.updatePageIndex(index);
+              context.go(vm.toSelectedDestination(index));
             },
-            destinations: <NavigationDestination>[
-              NavigationDestination(icon: Icon(Icons.home), label: 'Home'),
-              NavigationDestination(icon: Icon(Icons.add), label: 'New Post'),
-              NavigationDestination(
-                icon: Icon(Icons.account_circle),
-                label: 'Profile',
-              ),
-            ],
+            destinations: vm.getDestinations(),
           ),
         ),
       ),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_simple_blog/viewmodels/users_viewmodel.dart';
 import 'package:flutter_simple_blog/widgets/email_field.dart';
 import 'package:flutter_simple_blog/widgets/password_field.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 class LoginForm extends StatefulWidget {
@@ -29,7 +30,7 @@ class _LoginFormState extends State<LoginForm> {
     final passwordField = PasswordField(controller: _passwordController);
 
     return Consumer<UsersViewmodel>(
-      builder: (context, value, child) => Form(
+      builder: (context, vm, child) => Form(
         key: _formKey,
         child: Column(
           children: [
@@ -37,7 +38,7 @@ class _LoginFormState extends State<LoginForm> {
             emailField,
             passwordField,
             TextButton(
-              onPressed: () => value
+              onPressed: () => vm
                   .loginUser(
                     _formKey,
                     _emailController.text.trim(),
@@ -50,6 +51,11 @@ class _LoginFormState extends State<LoginForm> {
                       _passwordController.clear();
                       if (context.mounted) {
                         Navigator.pop(context);
+                        context.go(
+                          vm.toSelectedDestination(
+                            vm.pageIndexOf(GoRouterState.of(context).uri.path),
+                          ),
+                        );
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(content: Text('Logged in as $email')),
                         );

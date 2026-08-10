@@ -83,6 +83,7 @@ class UserProfileBody extends StatelessWidget {
           onPressed: () {
             vm.logoutUser().then((value) {
               if (context.mounted) {
+                context.go('/profile');
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(content: Text('Logged out successfully')),
                 );

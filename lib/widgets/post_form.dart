@@ -84,6 +84,10 @@ class _PostFormState extends State<PostForm> {
                         if (!context.mounted) {
                           return;
                         }
+                        if (context.canPop()) {
+                          context.pop();
+                        }
+
                         _titleController.clear();
                         _bodyController.clear();
 

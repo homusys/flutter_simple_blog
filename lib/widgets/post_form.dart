@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_simple_blog/viewmodels/home_viewmodel.dart';
 import 'package:flutter_simple_blog/widgets/image_upload_field.dart';
 import 'package:flutter_simple_blog/widgets/post_text_field.dart';
+import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
 class PostForm extends StatefulWidget {
   final String initialTitle;
@@ -83,6 +86,13 @@ class _PostFormState extends State<PostForm> {
                         }
                         _titleController.clear();
                         _bodyController.clear();
+
+                        context.go("/");
+                        Provider.of<HomeViewmodel>(
+                          context,
+                          listen: false,
+                        ).getAllPosts(forceRefresh: true);
+
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
                             content: Text('${widget.submitText} successful'),
